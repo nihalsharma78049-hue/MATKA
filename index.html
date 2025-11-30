@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matka Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Matka Login</h2>
+
+    <input id="username" type="text" placeholder="Enter Username">
+    <input id="password" type="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p class="note">For Deposit/Withdrawal contact Admin</p>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Welcome User</h2>
+
+    <h3>Your Coins: <span id="coins">0</span></h3>
+
+    <button onclick="deposit()">Deposit</button>
+    <button onclick="withdraw()">Withdraw</button>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+  body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding-top: 70px;
+}
+
+.box {
+    background: #222;
+    padding: 25px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    background: gold;
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.logout {
+    background: red;
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+function login() {
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    if (u === "" || p === "") {
+        alert("Enter username & password");
+        return;
+    }
+
+    // Auto-login for now
+    localStorage.setItem("coins", "100"); // Default coins
+    window.location.href = "dashboard.html";
+}
+
+function logout() {
+    localStorage.removeItem("coins");
+    window.location.href = "index.html";
+}
+
+function deposit() {
+    window.location.href = "https://wa.me/91XXXXXXXXXX?text=Deposit%20Request";
+}
+
+function withdraw() {
+    window.location.href = "https://wa.me/91XXXXXXXXXX?text=Withdraw%20Request";
+}
+
+window.onload = () => {
+    if (document.getElementById("coins")) {
+        document.getElementById("coins").innerText = localStorage.getItem("coins") || "0";
+    }
+}
+https://wa.me/917804922557
